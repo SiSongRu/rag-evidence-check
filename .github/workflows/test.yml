@@ -1,0 +1,24 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m unittest -v
+      - name: Verify review workflow
+        shell: bash
+        run: |
+          python wiki.py build examples/catalog.json examples/draft.json > /tmp/wiki.json
+          status=0
+          python wiki.py gaps /tmp/wiki.json --require-evidence || status=$?
+          test "$status" -eq 1
+          python wiki.py build examples/revised/catalog.json examples/revised/draft.json > /tmp/wiki.json
+          python wiki.py gaps /tmp/wiki.json --require-evidence

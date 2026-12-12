@@ -1,0 +1,40 @@
+{
+  "source_snapshot": "573e779ba4f5da60eed8cbc098a5825020b3c6e901877f3b633c2ea4529b1cf8",
+  "pages": [
+    {
+      "id": "support-retention",
+      "title": "Support records and export retention",
+      "summary": "Review audit record retention and deletion of expired support exports.",
+      "controls": [
+        {
+          "id": "RET-01",
+          "requirement": "Keep audit records for at least 30 days.",
+          "policy": {
+            "source": "POL-001",
+            "quote": "Keep audit records for at least 30 days."
+          },
+          "evidence": [
+            {
+              "source": "EV-001",
+              "quote": "The audit store is configured with a 45-day retention window."
+            }
+          ]
+        },
+        {
+          "id": "RET-02",
+          "requirement": "Delete expired exports within seven days.",
+          "policy": {
+            "source": "POL-001",
+            "quote": "Delete expired exports within seven days."
+          },
+          "evidence": [
+            {
+              "source": "EV-001",
+              "quote": "The export cleanup job ran on 2026-11-25 and removed exports expired for seven days."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

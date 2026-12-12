@@ -1,0 +1,16 @@
+[
+  {
+    "id": "POL-001",
+    "category": "policy",
+    "title": "Support records policy",
+    "version": "v1",
+    "path": "sources/policy.md"
+  },
+  {
+    "id": "EV-001",
+    "category": "evidence",
+    "title": "Support environment evidence",
+    "version": "v1",
+    "path": "sources/evidence.md"
+  }
+]

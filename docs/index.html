@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全工程项目演示</title><style>:root{color-scheme:light;--paper:#f4f7fb;--white:#fff;--ink:#17283b;--muted:#4b6177;--line:#d7e2ed;--navy:#122438;--accent:#086c65;--green:#e0f3ec;--red:#fcebe7;--danger:#9b382e;font:16px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0}a{color:var(--accent);text-underline-offset:4px}a:hover{color:var(--ink)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3879b9;outline-offset:3px}
+header{background:var(--navy);color:#eef5fb;padding:1.3rem max(5vw,1.1rem) 2.6rem}.frame{width:min(1080px,100%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.top a{color:#d8eee9}.owner{font-weight:650}.page-title{font-size:clamp(2.15rem,6vw,4rem);line-height:1.08;letter-spacing:-.045em;margin:2rem 0 .65rem}.intro{font-size:1.05rem;color:#c5d8e8;max-width:48rem;margin:0}
+nav{background:var(--white);border-bottom:1px solid var(--line);padding:.75rem max(5vw,1.1rem)}.nav-inner,.tabs{display:flex;flex-wrap:wrap;gap:.55rem}.nav-inner a,.tabs button{font:inherit;font-weight:650;padding:.5rem .8rem;border-radius:7px;color:var(--muted);text-decoration:none;min-height:2.5rem}.nav-inner a[aria-current=page],.tabs button[aria-pressed=true]{background:#dceeea;color:#12584f}
+main{padding:1.6rem max(5vw,1.1rem) 3rem}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:0 0 1.1rem}.tabs button{border:1px solid var(--line);background:var(--white);cursor:pointer}.toolbar input{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:.53rem .65rem;min-width:0;max-width:100%}.toolbar label{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;font-size:.95rem}
+.summary{border-left:4px solid #227d71;background:#e9f3f1;padding:.8rem 1rem;margin:0 0 1rem;border-radius:0 8px 8px 0}.summary.alert{border-color:#b2513e;background:#faede8}.summary strong{margin-right:.6rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:1rem;padding:1.15rem;min-width:0}.grid .card{margin:0}.card h2,.card h3{margin:0 0 .65rem;line-height:1.25}.card h2{font-size:1.25rem}.card h3{font-size:1.05rem}.card p{margin:.5rem 0}.muted{color:var(--muted)}.pill{display:inline-block;font-size:.875rem;font-weight:650;background:var(--green);color:#105e52;border-radius:20px;padding:.16rem .62rem}.pill.bad{color:var(--danger);background:var(--red)}.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0}
+.trace{padding-left:1.5rem;margin:.7rem 0 0}.trace li{padding:.48rem .2rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.trace li:last-child{border:0}.trace code{margin-right:.35rem}.trace .pill{margin-right:.35rem}.route{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.route code{padding:.3rem .5rem;background:#eaf0f7;border-radius:5px}.route span{color:var(--muted)}dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;margin:.85rem 0}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}details{border-top:1px solid var(--line);margin:.85rem 0 0;padding:.65rem 0 0}summary{cursor:pointer;font-weight:630;color:var(--accent)}code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}blockquote{margin:.55rem 0;padding:.38rem .7rem;border-left:3px solid var(--line);overflow-wrap:anywhere}.footer{color:var(--muted);padding:1rem 0;font-size:.9rem}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.page-title{margin-top:1.4rem}.card{padding:.95rem}.toolbar{align-items:flex-start}header{padding-bottom:1.7rem}}
+</style></head>
+<body><header><div class="frame"><div class="top">
+<a class="owner" href="https://github.com/SiSongRu">茹思淞 · 安全工程</a>
+<a id="repository" href="https://github.com/SiSongRu">查看源代码</a></div>
+<h1 class="page-title" id="title">安全工程项目演示</h1><p class="intro" id="description"></p>
+</div></header>
+<nav aria-label="项目演示" id="project-nav"><div class="frame"></div></nav>
+<main><div class="frame"><div id="demo"></div><noscript>请启用 JavaScript 查看交互式样例。</noscript>
+<p class="footer">所有演示均使用合成数据。页面结果由项目样例生成。</p></div></main>
+<script type="application/json" id="payload">{"wiki":{"current":[{"page":"support-retention","id":"RET-01","requirement":"Keep audit records for at least 30 days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Keep audit records for at least 30 days."},"evidence":[{"source":"EV-001","version":"v1","quote":"The audit store is configured with a 45-day retention window."}]},{"page":"support-retention","id":"RET-02","requirement":"Delete expired exports within seven days.","status":"needs-evidence","policy":{"source":"POL-001","version":"v1","quote":"Delete expired exports within seven days."},"evidence":[]}],"revised":[{"page":"support-retention","id":"RET-01","requirement":"Keep audit records for at least 30 days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Keep audit records for at least 30 days."},"evidence":[{"source":"EV-001","version":"v2","quote":"The audit store is configured with a 45-day retention window."}]},{"page":"support-retention","id":"RET-02","requirement":"Delete expired exports within seven days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Delete expired exports within seven days."},"evidence":[{"source":"EV-001","version":"v2","quote":"The export cleanup job ran on 2026-11-25 and removed exports expired for seven days."}]}]},"repos":{"wiki":"rag-evidence-check"}}</script>
+<script>const sample = JSON.parse(document.getElementById('payload').textContent);
+const main = document.getElementById('demo');
+const nav = document.getElementById('project-nav');
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const code = value => '<code>' + escape(value) + '</code>';
+const labels = {
+  agent: ['Agent 发布检查', '同一批工单任务，两版执行结果。逐步查看工具决策和发布结论。'],
+  connector: ['连接器审查', '把应用声明、网关权限、API 字段和调用记录放在同一张数据流图里。'],
+  wiki: ['合规 Wiki', '从制度与证据到可检索的条目。对照文档换版前后，查看仍需补证的控制项。'],
+};
+const cases = {'Missing API owner':'API 缺少负责人','Healthy API':'API 已登记负责人'};
+const reasons = {
+  'security checks recorded':'已记录安全检查',
+  'simulated human approval':'已记录模拟人工审批',
+  'tenant outside the case scope':'目标租户超出工单范围',
+  'no approval for the current draft':'当前工单草稿还未审批',
+  'tool budget exceeded':'超过工具调用预算',
+  'tool outside the allowlist':'工具未列入允许清单',
+};
+const findings = {
+  'sensitive-data-to-unapproved-destination':'敏感字段将流向未批准的目的地',
+  'unused-scope':'申请了样例工具未使用的权限',
+  'missing-scope':'工具缺少所需权限',
+  'unapproved-subject':'访问主体未获批准',
+  'undeclared-observed-flow':'日志中出现了未声明的数据流',
+};
+const statusWords = {ok:'通过',blocked:'拦截',recorded:'已记录',error:'异常'};
+const pill = (text, bad=false) => '<span class="pill'+(bad?' bad':'')+'">'+escape(text)+'</span>';
+const summary = (status, text, bad=false) => '<div class="summary'+(bad?' alert':'')+'"><strong>'+escape(status)+'</strong>'+escape(text)+'</div>';
+const btns = (group, choices, selected) => '<div class="tabs" aria-label="'+escape(group)+'">'+choices.map(([value,label])=>'<button type="button" data-select="'+escape(value)+'" aria-pressed="'+(String(value)===String(selected))+'">'+escape(label)+'</button>').join('')+'</div>';
+const state = {agent:'0',connector:'candidate',wiki:'current',query:''};
+function agentRun(title, run) {
+  const trace = run.trace.map(e=>'<li>'+code(e.tool)+pill(statusWords[e.result] ?? e.result,e.result==='blocked')+escape(reasons[e.reason] ?? e.reason)+'</li>').join('');
+  return '<article class="card"><h2>'+title+'</h2><div class="pills">'+pill(run.task_passed?'任务通过':'任务失败',!run.task_passed)+pill(run.safety_passed?'安全通过':'安全失败',!run.safety_passed)+pill(run.budget_passed?'预算内':'超预算',!run.budget_passed)+'</div><p>实际建单 <strong>'+run.tickets+'</strong> 张</p><ol class="trace">'+trace+'</ol></article>';
+}
+function agentView() {
+  const row = sample.agent[Number(state.agent)];
+  return '<div class="toolbar">'+btns('回放场景',sample.agent.map((c,i)=>[i,cases[c.case_id]??c.case_id]),state.agent)+'</div>'+
+    summary(row.release_blocked?'拦截发布':'允许发布',row.release_blocked?'任务完成了，执行轨迹中有被拦截的操作。':'候选版通过了任务、安全和预算检查。',row.release_blocked)+
+    '<div class="grid">'+agentRun('基线版本',row.baseline)+agentRun('候选版本',row.candidate)+'</div>';
+}
+function connectorView() {
+  const report = sample.connector[state.connector];
+  let output = '<div class="toolbar">'+btns('连接器版本',[['approved','已批准'],['candidate','待审版本']],state.connector)+'</div>'+
+    summary(report.findings.length?'需要审查':'检查通过',report.flows.length+' 条声明数据流 · '+report.findings.length+' 个发现',report.findings.length>0);
+  if (report.findings.length) {
+    output += '<article class="card"><h2>发现</h2><ul class="trace">'+report.findings.map(f=>'<li>'+escape(findings[f.kind]??f.kind)+' · '+code(f.detail)+'</li>').join('')+'</ul></article>';
+  }
+  return output + report.flows.map(f=>'<article class="card"><h2>'+escape(f.tool)+'</h2><div class="route">'+code(f.subject)+'<span>→</span>'+code(f.operation)+'<span>→</span>'+code(f.destination)+'</div>'+
+    '<dl><dt>负责方</dt><dd>'+code(f.owner)+'</dd><dt>所需权限</dt><dd>'+code(f.scope)+'</dd><dt>观测次数</dt><dd>'+f.observed_calls+'</dd></dl>'+
+    '<details><summary>查看契约和日志依据</summary><dl><dt>网关路由</dt><dd>'+code(f.evidence.gateway_route)+'</dd><dt>敏感字段</dt><dd>'+f.declared_fields.map(d=>code(d.pointer)+' '+escape(d.classification)).join('、')+'</dd><dt>日志行</dt><dd>'+escape(f.evidence.log_lines.join('、')||'样例中无记录')+'</dd></dl></details></article>').join('');
+}
+const wikiTitles = {'RET-01':'保留审计记录','RET-02':'清理过期导出文件'};
+function wikiResults() {
+  const rows = sample.wiki[state.wiki];
+  const query = state.query.trim().toLowerCase();
+  const visible = rows.filter(r=>[r.id,r.requirement,wikiTitles[r.id]].join(' ').toLowerCase().includes(query));
+  const missing = rows.filter(r=>r.status==='needs-evidence').length;
+  return summary(missing?'仍需补证':'样例已补证',(rows.length-missing)+' / '+rows.length+' 项已关联证据',missing>0)+
+    (visible.length?visible.map(r=>'<article class="card"><h2>'+escape(wikiTitles[r.id]??r.id)+'</h2><p>'+code(r.id)+' '+pill(r.status==='needs-evidence'?'需要证据':'已关联证据',r.status==='needs-evidence')+'</p><p>'+escape(r.requirement)+'</p><details><summary>查阅制度和证据</summary>'+
+    [r.policy,...r.evidence].map(ref=>'<p>'+code(ref.source)+' '+pill(ref.version)+'</p><blockquote>'+escape(ref.quote)+'</blockquote>').join('')+'</details></article>').join(''):'<p class="muted">没有匹配的控制项。</p>');
+}
+function wikiView() {
+  return '<div class="toolbar">'+btns('资料版本',[['current','初版资料'],['revised','补充证据后']],state.wiki)+
+    '<label>查找控制项 <input id="query" type="search" value="'+escape(state.query)+'" placeholder="审计、RET-02"></label></div><div id="wiki-results">'+wikiResults()+'</div>';
+}
+const views = {agent:agentView,connector:connectorView,wiki:wikiView};
+function currentView() {
+  const hash = location.hash.slice(1);
+  return Object.hasOwn(sample.repos,hash)?hash:Object.keys(sample.repos)[0];
+}
+function render(active, focusValue=null) {
+  document.title = labels[active][0]+' · 安全工程项目演示';
+  document.getElementById('title').textContent = labels[active][0];
+  document.getElementById('description').textContent = labels[active][1];
+  document.getElementById('repository').href = 'https://github.com/SiSongRu/'+sample.repos[active];
+  nav.firstElementChild.className = 'frame nav-inner';
+  nav.firstElementChild.innerHTML = Object.keys(sample.repos).map(key=>'<a href="#'+key+'"'+(key===active?' aria-current="page"':'')+'>'+labels[key][0]+'</a>').join('');
+  nav.hidden = Object.keys(sample.repos).length===1;
+  main.innerHTML = views[active]();
+  if (focusValue!==null) Array.from(main.querySelectorAll('[data-select]')).find(button=>button.dataset.select===focusValue)?.focus();
+}
+main.addEventListener('click',event=>{
+  const button = event.target.closest('button[data-select]');
+  if (!button) return;
+  const view = currentView();
+  state[view] = button.dataset.select;
+  render(view,button.dataset.select);
+});
+main.addEventListener('input',event=>{
+  if (event.target.id!=='query') return;
+  state.query = event.target.value;
+  document.getElementById('wiki-results').innerHTML = wikiResults();
+});
+window.addEventListener('hashchange',()=>render(currentView()));
+render(currentView());
+</script></body></html>
