@@ -2,7 +2,7 @@
 
 服务于上线前的数据共享评审。制度、评审流程、供应商证明各自入库，按控制项归并成主题页。评审人可以查看要求、操作步骤、证据和原文出处，也可以导出待补证项。
 
-[交互演示 HTML](docs/index.html) · [客服工单数据共享样例](examples/sharing) · [MIT](LICENSE)
+[交互演示 HTML](docs/index.html) · [项目总览图](https://github.com/SiSongRu/agent-release-check/blob/main/docs/overview.png) · [客服工单数据共享样例](examples/sharing) · [MIT](LICENSE)
 
 ## 一份材料怎么变成 Wiki
 

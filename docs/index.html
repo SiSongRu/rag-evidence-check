@@ -10,6 +10,17 @@ main{padding:1.6rem max(5vw,1.1rem) 3rem}.toolbar{display:flex;align-items:cente
 @media(max-width:650px){.grid{grid-template-columns:1fr}.page-title{margin-top:1.4rem}.card{padding:.95rem}.toolbar{align-items:flex-start}header{padding-bottom:1.7rem}}
 
 .later{margin-top:1rem}.trace code{font-size:.86rem}.toolbar .tabs button{font-size:.92rem}@media(max-width:650px){.tabs{gap:.35rem}.tabs button{padding:.42rem .62rem}}
+
+.overview{margin:0}.overview img{display:block;width:100%;height:auto;border-radius:11px}
+.overview figcaption{padding:.9rem 0 0}.flow-diagram{list-style:none;margin:.9rem 0 .2rem;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.58rem;align-items:stretch}
+.flow-diagram li:not(.flow-arrow){display:flex;flex-direction:column;justify-content:center;gap:.28rem;border-radius:8px;background:#eaf1f5;padding:.8rem .7rem;overflow-wrap:anywhere}
+.flow-diagram li:last-child{background:#dceee9}.flow-diagram li span{color:var(--muted);font-size:.88rem}
+.flow-arrow{align-self:center;font-size:1.3rem;line-height:1;color:var(--accent)}
+.table-wrap{overflow-x:auto}.matrix table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{padding:.52rem .38rem;text-align:left;border-bottom:1px solid var(--line)}
+.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:right}.matrix thead th{font-size:.9rem;color:var(--muted)}
+.matrix tbody tr:last-child>*{border:0}
+@media(max-width:510px){.flow-diagram{grid-template-columns:1fr;gap:.25rem}.flow-arrow{justify-self:center;transform:rotate(90deg)}.matrix th,.matrix td{padding-left:.2rem;padding-right:.2rem}}
 </style></head>
 <body><header><div class="frame"><div class="top">
 <a class="owner" href="https://github.com/SiSongRu">茹思淞 · 安全工程</a>
@@ -26,6 +37,7 @@ const nav = document.getElementById('project-nav');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const code = value => '<code>' + escape(value) + '</code>';
 const labels = {
+  overview: ['项目总览', '三个项目的流程和样例结果汇在一起。点上方的项目名称可以展开查看。'],
   agent: ['Agent 安全评测', '对照上游策略、运行轨迹和输出结果。选择一个用例，查看问题发生在哪一环。'],
   connector: ['API 数据流审计', '把权限清单、网关配置、API 字段和调用记录串起来，追查敏感数据去向。'],
   wiki: ['合规 Wiki', '查看客服工单共享评审。对照资料换版前后的抽取、复用和评审结果。'],
@@ -57,6 +69,21 @@ const pill = (text, bad=false) => '<span class="pill'+(bad?' bad':'')+'">'+escap
 const summary = (status, text, bad=false) => '<div class="summary'+(bad?' alert':'')+'"><strong>'+escape(status)+'</strong>'+escape(text)+'</div>';
 const btns = (group, choices, selected) => '<div class="tabs" aria-label="'+escape(group)+'">'+choices.map(([value,label])=>'<button type="button" data-select="'+escape(value)+'" aria-pressed="'+(String(value)===String(selected))+'">'+escape(label)+'</button>').join('')+'</div>';
 const state = {agent:'0',connector:'candidate',wiki:'current',query:''};
+function flowDiagram(title, nodes) {
+  return '<section class="card flow-card"><h2>'+escape(title)+'</h2><ol class="flow-diagram">'+nodes.map(([label,detail],i)=>
+    '<li><strong>'+escape(label)+'</strong><span>'+escape(detail)+'</span></li>'+
+    (i<nodes.length-1?'<li class="flow-arrow" aria-hidden="true">→</li>':'')
+  ).join('')+'</ol></section>';
+}
+function comparisonTable(title, headings, rows) {
+  return '<section class="card matrix"><h2>'+escape(title)+'</h2><div class="table-wrap"><table aria-label="'+escape(title)+'">'+
+    '<thead><tr>'+headings.map(h=>'<th scope="col">'+escape(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr><th scope="row">'+escape(row[0])+'</th>'+row.slice(1).map(cell=>'<td>'+escape(cell)+'</td>').join('')+'</tr>').join('')+
+    '</tbody></table></div></section>';
+}
+function overviewView() {
+  return '<figure class="overview"><img src="'+escape(sample.overview)+'" width="1320" height="1006" alt="作品总览。Agent 评测覆盖输入、执行、输出。API 审计对照已批准和待审配置。合规 Wiki 对照补证前后的差距。"><figcaption><a href="'+escape(sample.overview)+'" download>下载总览图</a></figcaption></figure>';
+}
 function ruleList(title, rows) {
   const content=rows.length?'<ul class="trace">'+rows.map(row=>'<li>'+pill(stages[row.stage]??row.stage,true)+
     escape(ruleWords[row.rule]??row.rule)+'<br>'+code(row.rule)+' · '+code(row.location)+'</li>').join('')+'</ul>':'<p class="muted">本用例没有发现。</p>';
@@ -73,6 +100,10 @@ function agentView() {
   }).join('');
   return '<div class="toolbar">'+btns('评测场景',sample.agent.report.cases.map((item,i)=>[i,item.id]),state.agent)+'</div>'+
     summary(outcome?'发现 '+outcome+' 项':'本用例通过','标注用例一致率 '+sample.agent.report.matched_cases+' / '+sample.agent.report.expected_cases,outcome>0)+
+    flowDiagram('检查链路',[['输入','来源、用途和长度'],['执行','租户、工具、审批和结果'],['输出','接收方、字段及数据标签']])+
+    comparisonTable('当前用例结果',['环节','静态发现','动态发现'],Object.entries(stages).map(([key,label])=>[
+      label,row.static.filter(f=>f.stage===key).length,row.dynamic.filter(f=>f.stage===key).length
+    ]))+
     '<div class="grid">'+ruleList('静态检查',row.static)+ruleList('动态检查',row.dynamic)+'</div>'+
     '<article class="card later"><h2>执行轨迹</h2><ol class="trace">'+events+'</ol></article>'+
     '<article class="card"><h2>实际写入试验</h2><p>参数与审批一致时写入 <strong>'+sample.agent.live.good.tickets_written+
@@ -81,7 +112,9 @@ function agentView() {
 function connectorView() {
   const report = sample.connector[state.connector];
   let output = '<div class="toolbar">'+btns('连接器版本',[['approved','已批准'],['candidate','待审版本']],state.connector)+'</div>'+
-    summary(report.findings.length?'需要审查':'检查通过',report.flows.length+' 条声明数据流 · '+report.findings.length+' 个发现',report.findings.length>0);
+    summary(report.findings.length?'需要审查':'检查通过',report.flows.length+' 条声明数据流 · '+report.findings.length+' 个发现',report.findings.length>0)+
+    flowDiagram('审计链路',[['访问主体','应用声明与所需权限'],['网关和接口契约','接口归属及字段分级'],['数据接收方','批准范围和观察记录']])+
+    comparisonTable('版本对照',['配置','声明数据流','审查发现'],[['已批准',sample.connector.approved.flows.length,sample.connector.approved.findings.length],['待审版本',sample.connector.candidate.flows.length,sample.connector.candidate.findings.length]]);
   if (report.findings.length) {
     output += '<article class="card"><h2>发现</h2><ul class="trace">'+report.findings.map(f=>'<li>'+escape(findings[f.kind]??f.kind)+' · '+code(f.detail)+'</li>').join('')+'</ul></article>';
   }
@@ -91,6 +124,10 @@ function connectorView() {
 }
 const wikiTitles = {'SHARE-01':'共享目的和最少必需字段','SHARE-02':'保存期限与删除证明'};
 const wikiStatus = {'needs-evidence':'待补证','ready-for-review':'待业务复核','conflicting-rules':'要求有差异'};
+function wikiCounts(version) {
+  const item=sample.wiki[version];
+  return [item.review.controls.filter(row=>row.status==='needs-evidence').length,item.plan.unchanged.length];
+}
 function wikiResults() {
   const data=sample.wiki[state.wiki];
   const rows=data.review.controls;
@@ -98,6 +135,8 @@ function wikiResults() {
   const visible=rows.filter(r=>[r.code,wikiTitles[r.code],JSON.stringify(r)].join(' ').toLowerCase().includes(query));
   const missing=rows.filter(r=>r.status==='needs-evidence').length;
   return summary(missing?'仍需补证':'已收到补充证明',(rows.length-missing)+' / '+rows.length+' 项已关联证据',missing>0)+
+    flowDiagram('文档到服务',[['资料入库','分类编码与章节比较'],['消化与复核','抽取变化并复用旧章节'],['业务评审','主题、原文、差距 API']])+
+    comparisonTable('版本对照',['资料','待补证','沿用章节'],[['初版资料',...wikiCounts('current')],['复核发布后',...wikiCounts('revised')]])+
     '<article class="card"><h2>本次资料处理</h2><dl><dt>资料</dt><dd>'+escape(data.plan.source.title)+' · v'+escape(data.plan.source.version)+'</dd>'+
     '<dt>新抽取章节</dt><dd>'+escape(data.plan.to_extract.map(part=>part.title).join('、')||'无')+'</dd>'+
     '<dt>沿用章节</dt><dd>'+escape(data.plan.unchanged.join('、')||'无')+'</dd><dt>更新主题</dt><dd>'+escape(data.changes[0].topics.join('、'))+'</dd></dl>'+
@@ -111,19 +150,20 @@ function wikiView() {
   return '<div class="toolbar">'+btns('资料版本',[['current','初版资料'],['revised','复核发布后']],state.wiki)+
     '<label>查找控制项 <input id="query" type="search" value="'+escape(state.query)+'" placeholder="留存、SHARE-02"></label></div><div id="wiki-results">'+wikiResults()+'</div>';
 }
-const views = {agent:agentView,connector:connectorView,wiki:wikiView};
+const views = {overview:overviewView,agent:agentView,connector:connectorView,wiki:wikiView};
+const pages=sample.overview?['overview',...Object.keys(sample.repos)]:Object.keys(sample.repos);
 function currentView() {
   const hash = location.hash.slice(1);
-  return Object.hasOwn(sample.repos,hash)?hash:Object.keys(sample.repos)[0];
+  return pages.includes(hash)?hash:pages[0];
 }
 function render(active, focusValue=null) {
   document.title = labels[active][0]+' · 安全工程项目演示';
   document.getElementById('title').textContent = labels[active][0];
   document.getElementById('description').textContent = labels[active][1];
-  document.getElementById('repository').href = 'https://github.com/SiSongRu/'+sample.repos[active];
+  document.getElementById('repository').href = 'https://github.com/SiSongRu'+(sample.repos[active]?'/'+sample.repos[active]:'');
   nav.firstElementChild.className = 'frame nav-inner';
-  nav.firstElementChild.innerHTML = Object.keys(sample.repos).map(key=>'<a href="#'+key+'"'+(key===active?' aria-current="page"':'')+'>'+labels[key][0]+'</a>').join('');
-  nav.hidden = Object.keys(sample.repos).length===1;
+  nav.firstElementChild.innerHTML = pages.map(key=>'<a href="#'+key+'"'+(key===active?' aria-current="page"':'')+'>'+labels[key][0]+'</a>').join('');
+  nav.hidden = pages.length===1;
   main.innerHTML = views[active]();
   if (focusValue!==null) Array.from(main.querySelectorAll('[data-select]')).find(button=>button.dataset.select===focusValue)?.focus();
 }
