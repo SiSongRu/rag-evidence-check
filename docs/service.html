@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合规 Wiki · 数据共享评审</title><style>
+:root{font:16px/1.6 system-ui,sans-serif;color:#183046;background:#eef3f7}*{box-sizing:border-box}
+body{max-width:900px;margin:0 auto;padding:clamp(18px,5vw,54px)}header{border-top:4px solid #167268}
+h1{font-size:clamp(2rem,5vw,3.5rem);margin:.45em 0 0}h2{margin:.6em 0}p{margin:.4em 0 1em}
+form{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0}
+input,button{font:inherit;padding:.4rem .65rem;border-radius:6px;border:1px solid #9cb3c3}
+button{background:#0d6157;color:white;cursor:pointer}article{background:white;border:1px solid #cddae4;
+border-radius:9px;margin:.7rem 0;padding:1rem}details{padding:.45em 0}summary{cursor:pointer;color:#076459}
+blockquote{border-left:3px solid #9fb7b9;margin:.6em 0;padding:.15em .7em}.muted{color:#526c80}
+[role=alert]{color:#922b28}code{overflow-wrap:anywhere}
+</style></head>
+<body><header><h1>数据共享评审</h1><p class="muted">客服工单导出 · 当前已发布版本</p></header>
+<form id="search"><label for="query">查找主题</label><input type="search" id="query" placeholder="留存、工单">
+<button>搜索</button><button id="reset" type="button">查看评审</button></form>
+<p id="error" role="alert"></p><section aria-live="polite" id="result"></section>
+<details><summary>最近的资料发布记录</summary><ul id="history"></ul></details>
+<script>
+const result = document.querySelector('#result');
+const err = document.querySelector('#error');
+const escape = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const statusNames = {'ready-for-review':'待业务复核','needs-evidence':'待补证','conflicting-rules':'要求有差异'};
+const keys = [['policy','制度要求'],['procedure','操作流程'],['evidence','证据']];
+let requestID = 0;
+async function get(path) { const response=await fetch(path); if(!response.ok) throw Error('读取失败'); return response.json(); }
+function render(rows) {
+  result.innerHTML = rows.length ? rows.map(row=>'<article><h2>'+escape(row.code)+' · '+escape(statusNames[row.status]??'知识条目')+'</h2>'+
+    keys.map(([key,label])=>row[key].length?'<details'+(key==='policy'?' open':'')+'><summary>'+label+'</summary>'+
+    row[key].map(item=>'<p>'+escape(item.statement)+'</p><span class="muted">'+escape(item.document)+' · v'+escape(item.version)+' · '+escape(item.section)+'</span><blockquote>'+escape(item.quote)+'</blockquote>').join('')+'</details>':'').join('')+'</article>').join('') : '<p>没有相关条目。</p>';
+}
+async function show(query='') {
+  const current = ++requestID;
+  err.textContent='';
+  try {
+    const data=await get(query?'/api/search?q='+encodeURIComponent(query):'/api/review?scope=support-export');
+    if(current===requestID) render(query?data.pages.flatMap(page=>page.controls):data.controls);
+  } catch(e){ if(current===requestID) err.textContent='无法读取知识库。'; }
+}
+document.querySelector('#search').addEventListener('submit', e=>{e.preventDefault();show(document.querySelector('#query').value.trim());});
+document.querySelector('#reset').addEventListener('click',()=>{document.querySelector('#query').value='';show();});
+get('/api/changes').then(data=>{document.querySelector('#history').innerHTML=data.changes.map(row=>'<li>'+escape(row.id)+' · v'+escape(row.version)+' · '+escape(row.reviewer)+' · '+escape(row.reused.length)+' 节复用</li>').join('');}).catch(()=>{document.querySelector('#history').textContent='无法读取发布记录。';});
+show();
+</script></body></html>

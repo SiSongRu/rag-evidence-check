@@ -1,25 +1,39 @@
 # 合规 Wiki
 
-把制度、流程和证据材料编成可维护的 Wiki，用于差距分析。给材料分类编码，交给 LLM 整理成主题页，再核对引文、检索 Wiki、导出待补证清单。
+服务于上线前的数据共享评审。制度、评审流程、供应商证明各自入库，按控制项归并成主题页。评审人可以查看要求、操作步骤、证据和原文出处，也可以导出待补证项。
 
-[交互演示 HTML](docs/index.html) · [初版材料](examples/catalog.json) · [补证样例](examples/revised) · [MIT](LICENSE)
+[交互演示 HTML](docs/index.html) · [客服工单数据共享样例](examples/sharing) · [MIT](LICENSE)
 
-下载并用浏览器打开 `docs/index.html`，可直接切换样例。
+## 一份材料怎么变成 Wiki
 
-## 跑一次
+1. **收录资料**。资料清单记录业务范围、负责人、类别和版本。对 Markdown 或文本保留标题层级下的原文，生成稳定的章节标识和摘要指纹。
+2. **消化变化**。导入计划只选择新增或变化的章节。可调用本机 Ollama 将其提取为带原文引句的控制项、步骤或证据。人工检查归类、原文和适用性后发布。
+3. **持续维护**。发布在同一个 SQLite 事务中检查草稿所依据的旧版本、复用未变章节、撤下被删除的引用，并刷新涉及的 Wiki 主题。每次发布保留版本和处理记录。
+4. **提供服务**。只读 HTTP 接口提供主题、查询、差距和变更记录。界面与业务工具读取同一份已发布快照。
+
+已有材料的抽取结果需要纠正时，可提高来源版本，并在计划、抽取和发布都指定 `--reextract <章节标识>`。
+
+## 用合成资料跑一次
 
 ```sh
-python3 wiki.py packet examples/catalog.json > packet.json
-python3 wiki.py build examples/catalog.json examples/draft.json > wiki.json
-python3 wiki.py search wiki.json 'audit records'
-python3 wiki.py gaps wiki.json
-python3 wiki.py markdown wiki.json > review.md
+for doc in policy procedure evidence-v1; do
+  python3 knowledge.py publish "examples/sharing/$doc.json" "examples/sharing/$doc.review.json" --reviewer demo
+done
+python3 knowledge.py review support-export
+python3 knowledge.py plan examples/sharing/evidence-v2.json
+python3 knowledge.py publish examples/sharing/evidence-v2.json examples/sharing/evidence-v2.review.json --reviewer demo
+python3 knowledge.py serve
 ```
 
-初版有两项控制要求。审计记录已有保留时长证据，过期导出文件清理仍缺运行记录。补充新版材料后，旧草稿会因版本不匹配被拒绝，更新草稿后再生成差距清单。
+打开 `http://127.0.0.1:8080`。初版业务材料缺接收方的留存与删除证明。新版只需要抽取新增的「留存证明」章节，「用途复核」沿用，发布后共享评审的待补证项随之更新。预制草稿用于无模型运行。要消化新文档，可用 `python3 knowledge.py extract <材料清单.json> --model <已安装模型> > 草稿.json`。
 
-可以把 `packet.json` 交给自己的 LLM 编辑器，按包内格式保存草稿。例子自带草稿，整个流程可以离线跑。构建时核对引文和来源版本，综合表述及证据适用性由人工复核。
+| 接口 | 用途 |
+| --- | --- |
+| `GET /api/pages` | 读取已发布主题页 |
+| `GET /api/search?q=留存` | 查找主题和控制项 |
+| `GET /api/review?scope=support-export` | 获取当前要求、流程、证据和差距 |
+| `GET /api/changes` | 查看来源版本、复用和受影响主题 |
 
-`gaps --require-evidence` 可接入评估工具，有待补证项时返回 `1`。样例的制度与证据均为合成内容。
+服务默认绑定本机。报告显示待复核的证据状态，证据适用性由业务评审人确定。样例中所有制度和材料都是合成数据。
 
-Python 3.10+ · `python3 -m unittest -v`
+Python 3.10+ · SQLite · `python3 -m unittest -v`

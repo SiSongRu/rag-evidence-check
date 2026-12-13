@@ -3,3 +3,4 @@ __pycache__/
 /packet.json
 /wiki.json
 /review.md
+/wiki.sqlite3*

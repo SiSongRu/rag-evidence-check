@@ -1,0 +1,1 @@
+{"plan_id":"fd927fbc9afc0bdefbc8b7ab6fae78cf76d5ee389bd19d058c51a994541a181c","sections":[{"anchor":"用途复核","facts":[{"code":"SHARE-01","quote":"本次导出用于工单迁移，仅包含工单号和处理状态，已由业务负责人复核。","statement":"已确认迁移用途与最小字段集。","topic":"data-sharing"}]}]}

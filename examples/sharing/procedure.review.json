@@ -1,0 +1,1 @@
+{"plan_id":"683b0a4c42187e61ded97308cb46b728e7b61efbed808879980f9dba8baee70f","sections":[{"anchor":"提交审批","facts":[{"code":"SHARE-01","quote":"业务负责人填写共享目的，数据治理团队核对拟导出的字段清单。","statement":"业务提单，数据治理核对字段。","topic":"data-sharing"}]},{"anchor":"核对留存","facts":[{"code":"SHARE-02","quote":"评审人将对方的保存与删除证明附在上线工单中。","statement":"上线工单附保存与删除证明。","topic":"data-sharing"}]}]}

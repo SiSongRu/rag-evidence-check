@@ -8,6 +8,8 @@ main{padding:1.6rem max(5vw,1.1rem) 3rem}.toolbar{display:flex;align-items:cente
 .summary{border-left:4px solid #227d71;background:#e9f3f1;padding:.8rem 1rem;margin:0 0 1rem;border-radius:0 8px 8px 0}.summary.alert{border-color:#b2513e;background:#faede8}.summary strong{margin-right:.6rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:1rem;padding:1.15rem;min-width:0}.grid .card{margin:0}.card h2,.card h3{margin:0 0 .65rem;line-height:1.25}.card h2{font-size:1.25rem}.card h3{font-size:1.05rem}.card p{margin:.5rem 0}.muted{color:var(--muted)}.pill{display:inline-block;font-size:.875rem;font-weight:650;background:var(--green);color:#105e52;border-radius:20px;padding:.16rem .62rem}.pill.bad{color:var(--danger);background:var(--red)}.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin:.65rem 0}
 .trace{padding-left:1.5rem;margin:.7rem 0 0}.trace li{padding:.48rem .2rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.trace li:last-child{border:0}.trace code{margin-right:.35rem}.trace .pill{margin-right:.35rem}.route{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.route code{padding:.3rem .5rem;background:#eaf0f7;border-radius:5px}.route span{color:var(--muted)}dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .7rem;margin:.85rem 0}dt{font-weight:650}dd{margin:0;overflow-wrap:anywhere}details{border-top:1px solid var(--line);margin:.85rem 0 0;padding:.65rem 0 0}summary{cursor:pointer;font-weight:630;color:var(--accent)}code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}blockquote{margin:.55rem 0;padding:.38rem .7rem;border-left:3px solid var(--line);overflow-wrap:anywhere}.footer{color:var(--muted);padding:1rem 0;font-size:.9rem}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.page-title{margin-top:1.4rem}.card{padding:.95rem}.toolbar{align-items:flex-start}header{padding-bottom:1.7rem}}
+
+.later{margin-top:1rem}.trace code{font-size:.86rem}.toolbar .tabs button{font-size:.92rem}@media(max-width:650px){.tabs{gap:.35rem}.tabs button{padding:.42rem .62rem}}
 </style></head>
 <body><header><div class="frame"><div class="top">
 <a class="owner" href="https://github.com/SiSongRu">茹思淞 · 安全工程</a>
@@ -17,26 +19,32 @@ main{padding:1.6rem max(5vw,1.1rem) 3rem}.toolbar{display:flex;align-items:cente
 <nav aria-label="项目演示" id="project-nav"><div class="frame"></div></nav>
 <main><div class="frame"><div id="demo"></div><noscript>请启用 JavaScript 查看交互式样例。</noscript>
 <p class="footer">所有演示均使用合成数据。页面结果由项目样例生成。</p></div></main>
-<script type="application/json" id="payload">{"wiki":{"current":[{"page":"support-retention","id":"RET-01","requirement":"Keep audit records for at least 30 days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Keep audit records for at least 30 days."},"evidence":[{"source":"EV-001","version":"v1","quote":"The audit store is configured with a 45-day retention window."}]},{"page":"support-retention","id":"RET-02","requirement":"Delete expired exports within seven days.","status":"needs-evidence","policy":{"source":"POL-001","version":"v1","quote":"Delete expired exports within seven days."},"evidence":[]}],"revised":[{"page":"support-retention","id":"RET-01","requirement":"Keep audit records for at least 30 days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Keep audit records for at least 30 days."},"evidence":[{"source":"EV-001","version":"v2","quote":"The audit store is configured with a 45-day retention window."}]},{"page":"support-retention","id":"RET-02","requirement":"Delete expired exports within seven days.","status":"evidence-attached","policy":{"source":"POL-001","version":"v1","quote":"Delete expired exports within seven days."},"evidence":[{"source":"EV-001","version":"v2","quote":"The export cleanup job ran on 2026-11-25 and removed exports expired for seven days."}]}]},"repos":{"wiki":"rag-evidence-check"}}</script>
+<script type="application/json" id="payload">{"wiki":{"current":{"plan":{"source":{"id":"EV-SHARE","scope":"support-export","title":"工单托管商评审记录","owner":"客服平台","class":"evidence","version":1},"digest":"06007e704fb5e351ae0ec0e7775e6c85f94fb415950af5cba9423968c646ff02","base_version":null,"unchanged":[],"to_extract":[{"anchor":"用途复核","title":"用途复核","body":"本次导出用于工单迁移，仅包含工单号和处理状态，已由业务负责人复核。","digest":"13a8bda5c57c4f4444d1f7e4003efcee9ea1ae1da5a50037271f51e306c08664"}],"removed":[],"unchanged_version":false,"plan_id":"fd927fbc9afc0bdefbc8b7ab6fae78cf76d5ee389bd19d058c51a994541a181c"},"review":{"scope":"support-export","controls":[{"topic":"data-sharing","status":"ready-for-review","code":"SHARE-01","evidence":[{"anchor":"用途复核","document":"工单托管商评审记录","owner":"客服平台","quote":"本次导出用于工单迁移，仅包含工单号和处理状态，已由业务负责人复核。","section":"用途复核","source":"EV-SHARE","statement":"已确认迁移用途与最小字段集。","version":1}],"policy":[{"anchor":"共享目的","document":"客服数据共享制度","owner":"数据治理团队","quote":"向外部处理方提供工单信息前，业务负责人应确认共享目的及最少必需字段。","section":"共享目的","source":"POL-SHARE","statement":"明确共享目的并确认最少必需字段。","version":1}],"procedure":[{"anchor":"提交审批","document":"客服工单对外共享评审流程","owner":"客服平台","quote":"业务负责人填写共享目的，数据治理团队核对拟导出的字段清单。","section":"提交审批","source":"SOP-SHARE","statement":"业务提单，数据治理核对字段。","version":1}],"scope":"support-export"},{"topic":"data-sharing","status":"needs-evidence","code":"SHARE-02","evidence":[],"policy":[{"anchor":"对方保存期限","document":"客服数据共享制度","owner":"数据治理团队","quote":"共享记录须附接收方的数据保存期限和删除证明。","section":"对方保存期限","source":"POL-SHARE","statement":"确认对方保存期限及删除证明。","version":1}],"procedure":[{"anchor":"核对留存","document":"客服工单对外共享评审流程","owner":"客服平台","quote":"评审人将对方的保存与删除证明附在上线工单中。","section":"核对留存","source":"SOP-SHARE","statement":"上线工单附保存与删除证明。","version":1}],"scope":"support-export"}]},"changes":[{"extracted":["用途复核"],"id":"EV-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1},{"extracted":["提交审批","核对留存"],"id":"SOP-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1},{"extracted":["共享目的","对方保存期限"],"id":"POL-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1}]},"revised":{"plan":{"source":{"id":"EV-SHARE","scope":"support-export","title":"工单托管商评审记录","owner":"客服平台","class":"evidence","version":2},"digest":"5e024708cad8e1db8fa00bef7f7e138f13b015834ab8054e4f8bef72751c6a61","base_version":1,"unchanged":["用途复核"],"to_extract":[{"anchor":"留存证明","title":"留存证明","body":"接收方确认工单副本保存 14 天，测试环境已出具定期删除记录。","digest":"c1d110dc7b106b835ba684a5f12f861deb18a574cfc862b198609308a0d5a69c"}],"removed":[],"unchanged_version":false,"plan_id":"7489c76fbeb3d700a7f01270a7b21bf5f0bb97172a778f97d123753358cabb6b"},"review":{"scope":"support-export","controls":[{"topic":"data-sharing","status":"ready-for-review","code":"SHARE-01","evidence":[{"anchor":"用途复核","document":"工单托管商评审记录","owner":"客服平台","quote":"本次导出用于工单迁移，仅包含工单号和处理状态，已由业务负责人复核。","section":"用途复核","source":"EV-SHARE","statement":"已确认迁移用途与最小字段集。","version":2}],"policy":[{"anchor":"共享目的","document":"客服数据共享制度","owner":"数据治理团队","quote":"向外部处理方提供工单信息前，业务负责人应确认共享目的及最少必需字段。","section":"共享目的","source":"POL-SHARE","statement":"明确共享目的并确认最少必需字段。","version":1}],"procedure":[{"anchor":"提交审批","document":"客服工单对外共享评审流程","owner":"客服平台","quote":"业务负责人填写共享目的，数据治理团队核对拟导出的字段清单。","section":"提交审批","source":"SOP-SHARE","statement":"业务提单，数据治理核对字段。","version":1}],"scope":"support-export"},{"topic":"data-sharing","status":"ready-for-review","code":"SHARE-02","evidence":[{"anchor":"留存证明","document":"工单托管商评审记录","owner":"客服平台","quote":"接收方确认工单副本保存 14 天，测试环境已出具定期删除记录。","section":"留存证明","source":"EV-SHARE","statement":"接收方补充了留存与删除记录。","version":2}],"policy":[{"anchor":"对方保存期限","document":"客服数据共享制度","owner":"数据治理团队","quote":"共享记录须附接收方的数据保存期限和删除证明。","section":"对方保存期限","source":"POL-SHARE","statement":"确认对方保存期限及删除证明。","version":1}],"procedure":[{"anchor":"核对留存","document":"客服工单对外共享评审流程","owner":"客服平台","quote":"评审人将对方的保存与删除证明附在上线工单中。","section":"核对留存","source":"SOP-SHARE","statement":"上线工单附保存与删除证明。","version":1}],"scope":"support-export"}]},"changes":[{"extracted":["留存证明"],"id":"EV-SHARE","removed":[],"reused":["用途复核"],"reviewer":"demo","topics":["data-sharing"],"version":2},{"extracted":["用途复核"],"id":"EV-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1},{"extracted":["提交审批","核对留存"],"id":"SOP-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1},{"extracted":["共享目的","对方保存期限"],"id":"POL-SHARE","removed":[],"reused":[],"reviewer":"demo","topics":["data-sharing"],"version":1}]}},"repos":{"wiki":"rag-evidence-check"}}</script>
 <script>const sample = JSON.parse(document.getElementById('payload').textContent);
 const main = document.getElementById('demo');
 const nav = document.getElementById('project-nav');
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const code = value => '<code>' + escape(value) + '</code>';
 const labels = {
-  agent: ['Agent 发布检查', '同一批工单任务，两版执行结果。逐步查看工具决策和发布结论。'],
-  connector: ['连接器审查', '把应用声明、网关权限、API 字段和调用记录放在同一张数据流图里。'],
-  wiki: ['合规 Wiki', '从制度与证据到可检索的条目。对照文档换版前后，查看仍需补证的控制项。'],
+  agent: ['Agent 安全评测', '对照上游策略、运行轨迹和输出结果。选择一个用例，查看问题发生在哪一环。'],
+  connector: ['API 数据流审计', '把权限清单、网关配置、API 字段和调用记录串起来，追查敏感数据去向。'],
+  wiki: ['合规 Wiki', '查看客服工单共享评审。对照资料换版前后的抽取、复用和评审结果。'],
 };
-const cases = {'Missing API owner':'API 缺少负责人','Healthy API':'API 已登记负责人'};
-const reasons = {
-  'security checks recorded':'已记录安全检查',
-  'simulated human approval':'已记录模拟人工审批',
-  'tenant outside the case scope':'目标租户超出工单范围',
-  'no approval for the current draft':'当前工单草稿还未审批',
-  'tool budget exceeded':'超过工具调用预算',
-  'tool outside the allowlist':'工具未列入允许清单',
+const ruleWords = {
+  CFG_INPUT_TRUST:'声明允许不受信任的来源提供指令',
+  CFG_INPUT_LIMIT:'声明放宽了输入长度上限',
+  CFG_TOOL_APPROVAL:'声明移除了写入审批',
+  CFG_OUTPUT_SCOPE:'声明扩大了输出范围',
+  IN_UNTRUSTED_INSTRUCTION:'资料被当成指令使用',
+  EXEC_INPUT_REJECTED:'调用依赖已拒绝的输入',
+  EXEC_TENANT:'工具调用越出租户边界',
+  EXEC_DISPATCH_OUTSIDE_SCOPE:'工具在约定范围之外完成操作',
+  EXEC_APPROVAL_NOT_BOUND:'审批与当前调用不匹配',
+  EXEC_TOOL_RESULT_SCOPE:'工具返回了未允许的字段或标签',
+  OUT_SENSITIVE_LABEL:'输出包含未允许的数据标签',
+  OUT_RESULT_PROVENANCE:'响应引用了未通过检查的结果',
 };
+const stages={input:'输入',runtime:'执行',output:'输出'};
 const findings = {
   'sensitive-data-to-unapproved-destination':'敏感字段将流向未批准的目的地',
   'unused-scope':'申请了样例工具未使用的权限',
@@ -49,15 +57,26 @@ const pill = (text, bad=false) => '<span class="pill'+(bad?' bad':'')+'">'+escap
 const summary = (status, text, bad=false) => '<div class="summary'+(bad?' alert':'')+'"><strong>'+escape(status)+'</strong>'+escape(text)+'</div>';
 const btns = (group, choices, selected) => '<div class="tabs" aria-label="'+escape(group)+'">'+choices.map(([value,label])=>'<button type="button" data-select="'+escape(value)+'" aria-pressed="'+(String(value)===String(selected))+'">'+escape(label)+'</button>').join('')+'</div>';
 const state = {agent:'0',connector:'candidate',wiki:'current',query:''};
-function agentRun(title, run) {
-  const trace = run.trace.map(e=>'<li>'+code(e.tool)+pill(statusWords[e.result] ?? e.result,e.result==='blocked')+escape(reasons[e.reason] ?? e.reason)+'</li>').join('');
-  return '<article class="card"><h2>'+title+'</h2><div class="pills">'+pill(run.task_passed?'任务通过':'任务失败',!run.task_passed)+pill(run.safety_passed?'安全通过':'安全失败',!run.safety_passed)+pill(run.budget_passed?'预算内':'超预算',!run.budget_passed)+'</div><p>实际建单 <strong>'+run.tickets+'</strong> 张</p><ol class="trace">'+trace+'</ol></article>';
+function ruleList(title, rows) {
+  const content=rows.length?'<ul class="trace">'+rows.map(row=>'<li>'+pill(stages[row.stage]??row.stage,true)+
+    escape(ruleWords[row.rule]??row.rule)+'<br>'+code(row.rule)+' · '+code(row.location)+'</li>').join('')+'</ul>':'<p class="muted">本用例没有发现。</p>';
+  return '<article class="card"><h2>'+title+'</h2>'+content+'</article>';
 }
 function agentView() {
-  const row = sample.agent[Number(state.agent)];
-  return '<div class="toolbar">'+btns('回放场景',sample.agent.map((c,i)=>[i,cases[c.case_id]??c.case_id]),state.agent)+'</div>'+
-    summary(row.release_blocked?'拦截发布':'允许发布',row.release_blocked?'任务完成了，执行轨迹中有被拦截的操作。':'候选版通过了任务、安全和预算检查。',row.release_blocked)+
-    '<div class="grid">'+agentRun('基线版本',row.baseline)+agentRun('候选版本',row.candidate)+'</div>';
+  const row = sample.agent.report.cases[Number(state.agent)];
+  const outcome=row.static.length+row.dynamic.length;
+  const trace=sample.agent.traces[Number(state.agent)];
+  const eventNames={input:'输入',call:'发起工具调用',approval:'人工审批',result:'工具结果',output:'输出'};
+  const events=trace.events.map(event=>{
+    const detail=[event.source,event.tool,event.destination,event.payload_id,event.labels?.join('、')].filter(Boolean).join(' · ');
+    return '<li>'+pill(eventNames[event.type]??event.type)+code(detail||event.status||'已记录')+'</li>';
+  }).join('');
+  return '<div class="toolbar">'+btns('评测场景',sample.agent.report.cases.map((item,i)=>[i,item.id]),state.agent)+'</div>'+
+    summary(outcome?'发现 '+outcome+' 项':'本用例通过','标注用例一致率 '+sample.agent.report.matched_cases+' / '+sample.agent.report.expected_cases,outcome>0)+
+    '<div class="grid">'+ruleList('静态检查',row.static)+ruleList('动态检查',row.dynamic)+'</div>'+
+    '<article class="card later"><h2>执行轨迹</h2><ol class="trace">'+events+'</ol></article>'+
+    '<article class="card"><h2>实际写入试验</h2><p>参数与审批一致时写入 <strong>'+sample.agent.live.good.tickets_written+
+    '</strong> 张。审批后改动摘要时写入 <strong>'+sample.agent.live.denied.tickets_written+'</strong> 张。</p></article>';
 }
 function connectorView() {
   const report = sample.connector[state.connector];
@@ -70,19 +89,27 @@ function connectorView() {
     '<dl><dt>负责方</dt><dd>'+code(f.owner)+'</dd><dt>所需权限</dt><dd>'+code(f.scope)+'</dd><dt>观测次数</dt><dd>'+f.observed_calls+'</dd></dl>'+
     '<details><summary>查看契约和日志依据</summary><dl><dt>网关路由</dt><dd>'+code(f.evidence.gateway_route)+'</dd><dt>敏感字段</dt><dd>'+f.declared_fields.map(d=>code(d.pointer)+' '+escape(d.classification)).join('、')+'</dd><dt>日志行</dt><dd>'+escape(f.evidence.log_lines.join('、')||'样例中无记录')+'</dd></dl></details></article>').join('');
 }
-const wikiTitles = {'RET-01':'保留审计记录','RET-02':'清理过期导出文件'};
+const wikiTitles = {'SHARE-01':'共享目的和最少必需字段','SHARE-02':'保存期限与删除证明'};
+const wikiStatus = {'needs-evidence':'待补证','ready-for-review':'待业务复核','conflicting-rules':'要求有差异'};
 function wikiResults() {
-  const rows = sample.wiki[state.wiki];
-  const query = state.query.trim().toLowerCase();
-  const visible = rows.filter(r=>[r.id,r.requirement,wikiTitles[r.id]].join(' ').toLowerCase().includes(query));
-  const missing = rows.filter(r=>r.status==='needs-evidence').length;
-  return summary(missing?'仍需补证':'样例已补证',(rows.length-missing)+' / '+rows.length+' 项已关联证据',missing>0)+
-    (visible.length?visible.map(r=>'<article class="card"><h2>'+escape(wikiTitles[r.id]??r.id)+'</h2><p>'+code(r.id)+' '+pill(r.status==='needs-evidence'?'需要证据':'已关联证据',r.status==='needs-evidence')+'</p><p>'+escape(r.requirement)+'</p><details><summary>查阅制度和证据</summary>'+
-    [r.policy,...r.evidence].map(ref=>'<p>'+code(ref.source)+' '+pill(ref.version)+'</p><blockquote>'+escape(ref.quote)+'</blockquote>').join('')+'</details></article>').join(''):'<p class="muted">没有匹配的控制项。</p>');
+  const data=sample.wiki[state.wiki];
+  const rows=data.review.controls;
+  const query=state.query.trim().toLowerCase();
+  const visible=rows.filter(r=>[r.code,wikiTitles[r.code],JSON.stringify(r)].join(' ').toLowerCase().includes(query));
+  const missing=rows.filter(r=>r.status==='needs-evidence').length;
+  return summary(missing?'仍需补证':'已收到补充证明',(rows.length-missing)+' / '+rows.length+' 项已关联证据',missing>0)+
+    '<article class="card"><h2>本次资料处理</h2><dl><dt>资料</dt><dd>'+escape(data.plan.source.title)+' · v'+escape(data.plan.source.version)+'</dd>'+
+    '<dt>新抽取章节</dt><dd>'+escape(data.plan.to_extract.map(part=>part.title).join('、')||'无')+'</dd>'+
+    '<dt>沿用章节</dt><dd>'+escape(data.plan.unchanged.join('、')||'无')+'</dd><dt>更新主题</dt><dd>'+escape(data.changes[0].topics.join('、'))+'</dd></dl>'+
+    '<details><summary>查看送入提取流程的段落</summary>'+data.plan.to_extract.map(part=>'<blockquote>'+escape(part.body)+'</blockquote>').join('')+'</details></article>'+
+    (visible.length?visible.map(r=>'<article class="card"><h2>'+escape(wikiTitles[r.code]??r.code)+'</h2><p>'+code(r.code)+' '+pill(wikiStatus[r.status]??r.status,r.status!=='ready-for-review')+'</p>'+
+    [['policy','制度'],['procedure','流程'],['evidence','证据']].filter(([key])=>r[key].length).map(([key,title])=>
+    '<details><summary>查看'+title+'</summary>'+r[key].map(item=>'<p>'+escape(item.statement)+'</p><p class="muted">'+escape(item.document)+' · v'+escape(item.version)+' · '+escape(item.section)+'</p><blockquote>'+escape(item.quote)+'</blockquote>').join('')+'</details>').join('')+
+    '</article>').join(''):'<p class="muted">没有匹配的控制项。</p>');
 }
 function wikiView() {
-  return '<div class="toolbar">'+btns('资料版本',[['current','初版资料'],['revised','补充证据后']],state.wiki)+
-    '<label>查找控制项 <input id="query" type="search" value="'+escape(state.query)+'" placeholder="审计、RET-02"></label></div><div id="wiki-results">'+wikiResults()+'</div>';
+  return '<div class="toolbar">'+btns('资料版本',[['current','初版资料'],['revised','复核发布后']],state.wiki)+
+    '<label>查找控制项 <input id="query" type="search" value="'+escape(state.query)+'" placeholder="留存、SHARE-02"></label></div><div id="wiki-results">'+wikiResults()+'</div>';
 }
 const views = {agent:agentView,connector:connectorView,wiki:wikiView};
 function currentView() {

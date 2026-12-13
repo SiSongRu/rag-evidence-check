@@ -22,3 +22,10 @@ jobs:
           test "$status" -eq 1
           python wiki.py build examples/revised/catalog.json examples/revised/draft.json > /tmp/wiki.json
           python wiki.py gaps /tmp/wiki.json --require-evidence
+      - name: Verify incremental document publishing
+        shell: bash
+        run: |
+          for src in policy procedure evidence-v1 evidence-v2; do
+            python knowledge.py --db /tmp/knowledge-wiki.db publish "examples/sharing/$src.json" "examples/sharing/$src.review.json" --reviewer ci
+          done
+          python knowledge.py --db /tmp/knowledge-wiki.db review support-export

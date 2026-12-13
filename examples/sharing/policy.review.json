@@ -1,0 +1,1 @@
+{"plan_id":"e4a8f6d2fba04a618f7133bc1d79632e504133b321fc8f6f6f084f8762e3aaa6","sections":[{"anchor":"共享目的","facts":[{"code":"SHARE-01","quote":"向外部处理方提供工单信息前，业务负责人应确认共享目的及最少必需字段。","statement":"明确共享目的并确认最少必需字段。","topic":"data-sharing"}]},{"anchor":"对方保存期限","facts":[{"code":"SHARE-02","quote":"共享记录须附接收方的数据保存期限和删除证明。","statement":"确认对方保存期限及删除证明。","topic":"data-sharing"}]}]}
